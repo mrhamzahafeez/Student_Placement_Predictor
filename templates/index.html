@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <h1>Student Performance Predictor</h1>
+            <p class="subtitle">AI-powered placement prediction using machine learning</p>
+        </header>
+
+        <section class="prediction-card">
+            <div class="card-header">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                    </svg>
+                    Enter Student Details
+                </h2>
+            </div>
+
+            <form id="predictionForm" novalidate>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="iq">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                            </svg>
+                            IQ Score
+                        </label>
+                        <input type="number" id="iq" name="IQ" min="70" max="150" step="1"
+                               placeholder="e.g. 110" required>
+                        <span class="input-hint">Range: 70 - 150</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ssc">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                            SSC Marks
+                        </label>
+                        <input type="number" id="ssc" name="SSC_Marks" min="40" max="100" step="0.1"
+                               placeholder="e.g. 75" required>
+                        <span class="input-hint">Range: 40 - 100</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fsc">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                            FSC Marks
+                        </label>
+                        <input type="number" id="fsc" name="FSC_Marks" min="40" max="100" step="0.1"
+                               placeholder="e.g. 80" required>
+                        <span class="input-hint">Range: 40 - 100</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cgpa">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            CGPA
+                        </label>
+                        <input type="number" id="cgpa" name="CGPA" min="0" max="4" step="0.01"
+                               placeholder="e.g. 3.5" required>
+                        <span class="input-hint">Range: 0.00 - 4.00</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="comm">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            Communication Skills
+                        </label>
+                        <input type="number" id="comm" name="Communication_Skills" min="1" max="10" step="1"
+                               placeholder="e.g. 7" required>
+                        <span class="input-hint">Range: 1 - 10</span>
+                    </div>
+                </div>
+
+                <div id="alertBox" class="alert hidden"></div>
+
+                <button type="submit" id="predictBtn" class="btn-predict">
+                    <span class="btn-text">Predict Placement</span>
+                    <span class="btn-loader hidden">
+                        <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="30 70" stroke-linecap="round"/>
+                        </svg>
+                        Analyzing...
+                    </span>
+                </button>
+            </form>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <div id="resultCard" class="result-card">
+                <div id="resultIcon" class="result-icon"></div>
+                <h3 id="resultTitle"></h3>
+                <div class="confidence-wrapper">
+                    <span class="confidence-label">Prediction Confidence</span>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="confidenceText" class="confidence-value"></span>
+                </div>
+                <div id="probabilities" class="probabilities"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Student Performance Predictor &mdash; AI-Powered Placement Prediction</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
